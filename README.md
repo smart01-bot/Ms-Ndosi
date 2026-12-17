@@ -30,7 +30,7 @@ Run `python -m http.server 8000` from the repository root and open http://localh
 The endpoint is write-only and does not return sheet rows. A stored row means an order was prepared for WhatsApp, not that the customer sent the message or the order was accepted. Confirm it in WhatsApp before treating it as confirmed.
 
 ## Cloudflare Pages
-Connect this Git repository in Workers & Pages → Create → Pages → Connect to Git. Set production branch to `main`, framework preset to None, build command to blank, and build output directory to `/`. Do not use GitHub Pages.
+Connect this Git repository in Workers & Pages → Create → Pages → Connect to Git. Set production branch to `main`, framework preset to None, build command to `exit 0`, and build output directory to `.` (the repository root). Leave the root directory field at its default. Do not use GitHub Pages.
 
 ## Before launch
 Replace placeholder copy with confirmed products, product photos, prices, delivery/pickup details, opening hours and payment instructions. Test a complete order on a phone and verify both the WhatsApp message and private Sheet row.
