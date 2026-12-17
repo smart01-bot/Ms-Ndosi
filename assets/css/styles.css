@@ -15,8 +15,8 @@ footer{background:#171c15;color:var(--cream);padding:30px max(5vw,25px)}footer>d
 
 /* Motion pass — bring the deployed page closer to the lively design preview. */
 .marquee{padding:0;overflow:hidden}
-.marquee-track{display:flex;width:max-content;min-width:200%;will-change:transform;animation:ms-marquee 25s linear infinite}
-.marquee-track>span{display:block;flex:0 0 50%;white-space:nowrap;padding:13px 25px}
+.marquee-track{display:flex;width:max-content;will-change:transform;animation:ms-marquee 25s linear infinite}
+.marquee-track>span{display:block;flex:0 0 auto;white-space:nowrap;padding:13px 25px}
 .marquee-track b{font-size:.75em;padding:0 20px}
 .marquee.dark .marquee-track{animation-direction:reverse}
 .marquee:hover .marquee-track{animation-play-state:paused}
@@ -27,7 +27,7 @@ footer{background:#171c15;color:var(--cream);padding:30px max(5vw,25px)}footer>d
 @keyframes ms-enter-right{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:translateX(0)}}
 .snack-pack{animation:ms-float 5s ease-in-out 1s infinite}
 .snack-pack:hover{animation-play-state:paused}
-@keyframes ms-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-11px) rotate(-.5deg)}}
+@keyframes ms-float{0%,100%{translate:0 0}50%{translate:0 -11px}}
 .round-sticker{animation:ms-badge-bounce 3s ease-in-out infinite}
 @keyframes ms-badge-bounce{0%,100%{transform:translateY(0) rotate(7deg)}50%{transform:translateY(-12px) rotate(2deg)}}
 .crisp-art i:nth-child(odd){animation:ms-crisp-rock 3.8s ease-in-out infinite}
