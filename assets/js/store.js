@@ -213,6 +213,33 @@
     sidebar.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
     document.addEventListener("keydown", (event) => { if (event.key === "Escape") { closeMenu(); closeCart(); } });
   }
+
+  let revealObserver = null;
+  function watchRevealElements(scope) {
+    if (!revealObserver || !scope) return;
+    scope.querySelectorAll(".section .intro, .category-tiles, .menu-head, .catalogue-tools, .faq-list, .visit-grid, .reviews .kicker").forEach((element) => {
+      if (element.dataset.revealReady) return;
+      element.dataset.revealReady = "true";
+      revealObserver.observe(element);
+    });
+    scope.querySelectorAll(".category-tiles .tile").forEach((element) => {
+      if (!element.dataset.revealReady) element.dataset.revealReady = "true";
+    });
+  }
+  function initScrollMotion() {
+    if (!("IntersectionObserver" in window)) return;
+    document.documentElement.classList.add("motion-ready");
+    revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+    watchRevealElements(document);
+  }
+
   async function loadProducts() {
     try {
       const response = await fetch("assets/data/products.json", { cache: "no-store" });
@@ -224,9 +251,11 @@
       state.products = [];
     }
     renderFilters(); renderProducts(); renderCart();
+    watchRevealElements(document);
   }
   document.addEventListener("DOMContentLoaded", () => {
     initMobileMenu();
+    initScrollMotion();
     $("#cartOpenButton").addEventListener("click", openCart);
     $("#cartCloseButton").addEventListener("click", closeCart);
     $("#cartBackdrop").addEventListener("click", closeCart);
