@@ -1,0 +1,5 @@
+# Keep owner-only Apps Script source out of the public website assets.
+apps-script/
+
+# Repository documentation is for maintainers, not website visitors.
+README.md
