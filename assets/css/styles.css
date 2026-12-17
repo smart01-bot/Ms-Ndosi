@@ -11,3 +11,69 @@ footer{background:#171c15;color:var(--cream);padding:30px max(5vw,25px)}footer>d
 @media(max-width:800px){.desktop-links,.nav-actions .button{display:none}.menu-toggle{display:block}.site-header{top:9px;padding:0 10px}.nav-shell{min-height:60px;padding:8px 12px;gap:8px}.brand{font-size:19px}.brand-stamp{width:34px;height:34px}.hero{padding:118px 23px 105px}.hero-inner{grid-template-columns:1fr;gap:0}.hero-art{min-height:350px}.snack-pack{width:225px;height:300px}.snack-pack>strong{font-size:45px}.crisp-art{margin:18px 0 8px;height:80px}.crisp-art i{width:29px;height:47px}.round-sticker{width:87px;height:87px;font-size:13px;right:0}.intro{grid-template-columns:1fr;gap:18px}.category-tiles{grid-template-columns:1fr}.tile{min-height:155px}.tile>span{position:absolute;right:25px;top:24px}.menu-head{display:block}.catalogue-tools{align-items:stretch;flex-direction:column}.catalogue-tools input{width:100%}.product-grid{grid-template-columns:repeat(2,1fr)}.faq-grid,.visit-grid{grid-template-columns:1fr}.visit-card{min-height:300px;padding:27px}.section{padding:62px 23px}.promise{padding:72px 20px}footer>div{align-items:flex-start;flex-direction:column}}
 @media(max-width:480px){.product-grid{grid-template-columns:1fr}.kicker span:last-child{display:none}.hero h1{font-size:82px}.hero-ctas{gap:15px}.intro h2,.faq-grid h2{font-size:57px}.menu-head h2{font-size:60px}.hero-art{min-height:315px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* Motion pass — bring the deployed page closer to the lively design preview. */
+.marquee{padding:0;overflow:hidden}
+.marquee-track{display:flex;width:max-content;min-width:200%;will-change:transform;animation:ms-marquee 25s linear infinite}
+.marquee-track>span{display:block;flex:0 0 50%;white-space:nowrap;padding:13px 25px}
+.marquee-track b{font-size:.75em;padding:0 20px}
+.marquee.dark .marquee-track{animation-direction:reverse}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes ms-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.hero-copy{animation:ms-enter-left .8s cubic-bezier(.2,.75,.25,1) both}
+.hero-art{animation:ms-enter-right .9s cubic-bezier(.2,.75,.25,1) both}
+@keyframes ms-enter-left{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:translateX(0)}}
+@keyframes ms-enter-right{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:translateX(0)}}
+.snack-pack{animation:ms-float 5s ease-in-out 1s infinite}
+.snack-pack:hover{animation-play-state:paused}
+@keyframes ms-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-11px) rotate(-.5deg)}}
+.round-sticker{animation:ms-badge-bounce 3s ease-in-out infinite}
+@keyframes ms-badge-bounce{0%,100%{transform:translateY(0) rotate(7deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+.crisp-art i:nth-child(odd){animation:ms-crisp-rock 3.8s ease-in-out infinite}
+.crisp-art i:nth-child(even){animation:ms-crisp-rock 4.4s ease-in-out .5s infinite reverse}
+@keyframes ms-crisp-rock{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.category-tiles .tile{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,filter .35s}
+.category-tiles .tile:hover{transform:translateY(-8px) rotate(-.5deg);box-shadow:0 18px 32px #251c1420;filter:saturate(1.12)}
+.product-card{transition:transform .35s,box-shadow .35s}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 16px 32px #251c1418}
+.product-image{transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.product-card:hover .product-image{transform:scale(1.035)}
+.hero .button,.visit-card .button,.promise .button{transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}
+.hero .button:hover,.visit-card .button:hover,.promise .button:hover{transform:translateY(-3px);box-shadow:0 10px 24px #17161228}
+.mobile-sidebar{transform:translateX(0)}
+.mobile-sidebar.-translate-x-full{transform:translateX(-105%)}
+.mobile-overlay{opacity:1;transition:opacity .25s ease}
+.mobile-overlay[hidden]{display:none}
+html.motion-ready .section .intro,
+html.motion-ready .category-tiles,
+html.motion-ready .menu-head,
+html.motion-ready .catalogue-tools,
+html.motion-ready .faq-list,
+html.motion-ready .visit-grid,
+html.motion-ready .reviews .kicker{
+  opacity:0;transform:translateY(24px);
+  transition:opacity .75s ease,transform .75s cubic-bezier(.2,.75,.25,1)
+}
+html.motion-ready .section .intro.in-view,
+html.motion-ready .category-tiles.in-view,
+html.motion-ready .menu-head.in-view,
+html.motion-ready .catalogue-tools.in-view,
+html.motion-ready .faq-list.in-view,
+html.motion-ready .visit-grid.in-view,
+html.motion-ready .reviews .kicker.in-view{opacity:1;transform:translateY(0)}
+html.motion-ready .category-tiles .tile{opacity:0;transform:translateY(20px)}
+html.motion-ready .category-tiles.in-view .tile{opacity:1;transform:translateY(0)}
+html.motion-ready .category-tiles.in-view .tile:nth-child(2){transition-delay:.1s}
+html.motion-ready .category-tiles.in-view .tile:nth-child(3){transition-delay:.2s}
+@media(max-width:800px){
+ .snack-pack{animation-duration:5.5s}
+ .marquee-track>span{padding-top:12px;padding-bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .marquee-track,.snack-pack,.round-sticker,.crisp-art i,.hero-copy,.hero-art{animation:none!important}
+ html.motion-ready .section .intro,html.motion-ready .category-tiles,html.motion-ready .menu-head,
+ html.motion-ready .catalogue-tools,html.motion-ready .faq-list,html.motion-ready .visit-grid,
+ html.motion-ready .reviews .kicker{opacity:1;transform:none;transition:none}
+ html.motion-ready .category-tiles .tile{opacity:1;transform:none}
+}
