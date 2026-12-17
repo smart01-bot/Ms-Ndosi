@@ -1,0 +1,43 @@
+backend:
+  name: turbo-github
+  # Create a NEW CMS site for Ms Ndosi. Never reuse Diane.store's site ID.
+  turbo_site_id: "REPLACE_WITH_MS_NDOSI_TURBO_SITE_ID"
+  branch: main
+
+media_folder: "assets/images/products"
+public_folder: "/assets/images/products"
+publish_mode: simple
+
+collections:
+  - name: product_library
+    label: Product Library
+    format: json
+    files:
+      - name: catalogue
+        label: All Products
+        file: "assets/data/products.json"
+        fields:
+          - label: Products
+            name: products
+            widget: list
+            summary: "{{fields.name}} · {{fields.category}} · {{fields.availability}}"
+            collapsed: true
+            fields:
+              - { label: Product ID, name: id, widget: string, hint: "Unique ID, e.g. ND-001. Do not reuse an ID." }
+              - { label: Product name, name: name, widget: string }
+              - { label: Category, name: category, widget: string, hint: "Examples: Crisps, Bites, Snack mixes. Add more categories later." }
+              - { label: Product photo, name: image, widget: image, required: false, choose_url: false, media_library: { config: { max_file_size: 5242880 } } }
+              - { label: Photo description, name: imageAlt, widget: string, required: false }
+              - { label: Price, name: price, widget: string, required: false, hint: "Example: TSh 3,000. Leave blank for price on request." }
+              - label: Availability
+                name: availability
+                widget: select
+                options:
+                  - { label: In stock, value: "In stock" }
+                  - { label: Limited availability, value: "Limited availability" }
+                  - { label: Sold out, value: "Sold out" }
+                  - { label: Ask for availability, value: "Ask for availability" }
+              - { label: Product description, name: description, widget: text, required: false }
+              - { label: Show on storefront, name: published, widget: boolean, default: false }
+              - { label: Feature this product, name: featured, widget: boolean, default: false, required: false }
+              - { label: Display order, name: sortOrder, widget: number, value_type: int, default: 100, required: false }
