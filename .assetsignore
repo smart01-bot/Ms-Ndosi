@@ -1,5 +1,8 @@
 # Keep owner-only Apps Script source out of the public website assets.
 apps-script/
 
-# Repository documentation is for maintainers, not website visitors.
+# Repository and deployment configuration are not website pages.
 README.md
+wrangler.jsonc
+.assetsignore
+.nojekyll
