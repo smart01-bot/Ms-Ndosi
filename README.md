@@ -7,7 +7,7 @@ A small static snack storefront for crisps, bites and snack-time favourites. Bui
 - Store catalogue starts empty until real products, descriptions, prices and photos are supplied.
 - Owner catalogue manager: `/admin/` using Decap CMS, following the Diane.store approach.
 - Private Google Sheet order register: Google Apps Script in `apps-script/Code.gs`.
-- Hosting target: Cloudflare Pages, connected to this repository's `main` branch.
+- Hosting target: Cloudflare Workers Builds, deploying this repository's static assets from `main`.
 - No online payments or customer account system.
 
 ## Local preview
@@ -29,8 +29,8 @@ Run `python -m http.server 8000` from the repository root and open http://localh
 
 The endpoint is write-only and does not return sheet rows. A stored row means an order was prepared for WhatsApp, not that the customer sent the message or the order was accepted. Confirm it in WhatsApp before treating it as confirmed.
 
-## Cloudflare Pages
-Connect this Git repository in Workers & Pages → Create → Pages → Connect to Git. Set production branch to `main`, framework preset to None, build command to `exit 0`, and build output directory to `.` (the repository root). Leave the root directory field at its default. Do not use GitHub Pages.
+## Cloudflare Workers Builds
+This is an assets-only Cloudflare Worker, not a Pages project. The repository includes `wrangler.jsonc`, which tells Wrangler to serve static assets from the repository root. In Workers & Pages, connect this GitHub repository as a Worker, use production branch `main`, leave the optional build command blank, retain deploy command `npx wrangler deploy`, and leave the root directory at the repository root. `.assetsignore` excludes the maintainer README and Apps Script source from public static assets. The `workers.dev` URL is shown in the Worker Overview / Domains area.
 
 ## Before launch
 Replace placeholder copy with confirmed products, product photos, prices, delivery/pickup details, opening hours and payment instructions. Test a complete order on a phone and verify both the WhatsApp message and private Sheet row.
